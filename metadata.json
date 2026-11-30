@@ -1,0 +1,6 @@
+{
+  "name": "Conecta Estudo",
+  "description": "Plataforma acadêmica colaborativa para encontrar grupos de estudo, compartilhar materiais, organizar sua agenda e estudar em comunidade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

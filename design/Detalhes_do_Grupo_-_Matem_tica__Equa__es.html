@@ -1,0 +1,665 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'on-secondary': '#ffffff', 'on-surface': '#131b2e', 'background': '#faf8ff', 'primary': '#00236f', 'secondary': '#006398', 'on-primary-fixed-variant': '#264191', 'surface-tint': '#4059aa', 'on-error': '#ffffff', 'on-error-container': '#93000a', 'outline-variant': '#c5c5d3', 'on-secondary-container': '#00476e', 'tertiary-container': '#004a31', 'secondary-fixed-dim': '#93ccff', 'on-background': '#131b2e', 'tertiary-fixed-dim': '#4edea3', 'on-tertiary': '#ffffff', 'on-tertiary-fixed-variant': '#005236', 'surface-dim': '#d2d9f4', 'surface-bright': '#faf8ff', 'inverse-primary': '#b6c4ff', 'tertiary': '#00311f', 'on-primary-fixed': '#00164e', 'error-container': '#ffdad6', 'surface-container-lowest': '#ffffff', 'on-surface-variant': '#444651', 'on-tertiary-container': '#27c38a', 'surface-variant': '#dae2fd', 'on-tertiary-fixed': '#002113', 'primary-container': '#1e3a8a', 'on-primary': '#ffffff', 'error': '#ba1a1a', 'surface-container': '#eaedff', 'on-primary-container': '#90a8ff', 'secondary-fixed': '#cce5ff', 'surface-container-low': '#f2f3ff', 'tertiary-fixed': '#6ffbbe', 'surface': '#faf8ff', 'surface-container-highest': '#dae2fd', 'surface-container-high': '#e2e7ff', 'inverse-surface': '#283044', 'secondary-container': '#5bb8fe', 'on-secondary-fixed-variant': '#004b73', 'inverse-on-surface': '#eef0ff', 'outline': '#757682', 'on-secondary-fixed': '#001d31', 'primary-fixed-dim': '#b6c4ff', 'primary-fixed': '#dce1ff' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'margin': '1.25rem', 'gutter': '1rem', 'space-xs': '0.25rem', 'space-xl': '2rem', 'space-md': '1rem', 'space-lg': '1.5rem', 'space-sm': '0.5rem' }, fontFamily: { 'label-sm': ['Inter'], 'headline-lg': ['Plus Jakarta Sans'], 'display-lg-mobile': ['Plus Jakarta Sans'], 'body-lg': ['Inter'], 'body-md': ['Inter'], 'label-md': ['Inter'], 'headline-sm': ['Plus Jakarta Sans'], 'label-lg': ['Inter'], 'display-lg': ['Plus Jakarta Sans'], 'headline-md': ['Plus Jakarta Sans'], 'body-sm': ['Inter'] }, fontSize: { 'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }], 'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }], 'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }], 'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }], 'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }], 'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }], 'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+@keyframes fadeInTab {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes subtleGlowPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.15); }
+}
+@keyframes badgeSoftPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.tab-panel:not(.hidden) {
+  animation: fadeInTab 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-status-dot {
+  animation: subtleGlowPulse 2.2s infinite ease-in-out;
+}
+.animate-badge-pulse {
+  animation: badgeSoftPulse 3s infinite ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel:not(.hidden), .animate-status-dot, .animate-badge-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Brand logo. - Primary color: #1e3a8a - Font: plusJakartaSans - Mode: light - Roundness: rounded-md" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VchlT2pAAjR18Fv3ozbf7FRr9LA7GQk8rYI5je_6v0wP8lUY0NhiFvYIr0WxcVIgCJj-90oPu-e_xDNrC6K7IK4BWGUh8bYnJpCDumsiSmmmlZp2QHEBdjWT0UiZfkpcK8WNT7mxvBpjbo60A34S7USEh0qZTWqjBHgNSjLEHcY49HM-rrqD6buDLoPCKu12rRM1MmfiPwN7gVk6qc40vPKH8puO8GMdQ_TLM9VKb7I0C5UbVDMeUQkg"><div class="flex flex-col truncate"><span class="font-headline-sm text-headline-sm text-primary-container truncate leading-none">Conecta Estudo</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">Grupos</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notificações" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><button aria-label="Abrir Perfil" class="w-11 h-11 flex items-center justify-center rounded-full hover:opacity-90 transition-opacity" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1WKEXRQxkW8XhWEzanvAEeMxcstTDD_HfvbxTApT1yAyI4nndDu_st7p3G3z_3kx9uFP7sI8eCkgKrRpEeSBcVL-iJ7nWgJUaDPQ_8-eJ53swuj-eI1t49tBcHNJwJh4CahtTymB_Zl3qhP9vV-dsWCePsL-FPs7gVV9U1tXkngjKNqL2qmBKlRLpTnoIFlgTUA_1ne_oMLvsmHcgwtcO8yulvPCuU8QmWYD8mdMaWI7Srn2bzTrFG8FA"></button></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-24"><div class="flex flex-col w-full">
+<!-- Sub-header do Grupo com Navegação de Retorno -->
+<section class="px-margin pt-space-sm pb-space-md">
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<button aria-label="Voltar para Grupos de estudo" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Compartilhar grupo" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button aria-label="Opções do grupo" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Título & Metadados do Grupo -->
+<div class="flex items-start gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;">calculate</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+            Matemática • Ensino Médio
+          </span>
+<span class="inline-flex items-center gap-1 text-on-tertiary-container font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-status-dot"></span>
+            Ativo agora
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface truncate">
+          Matemática — Equações
+        </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-0.5">
+          Comunidade colaborativa de resolução e dúvidas diárias
+        </p>
+</div>
+</div>
+</section>
+<!-- Segmented Control / Navegação de Abas -->
+<div class="sticky top-16 z-30 bg-surface/95 backdrop-blur-md px-margin py-space-xs">
+<div class="flex p-1 bg-surface-container-high rounded-xl gap-1"><button class="tab-button flex-1 py-2 rounded-lg font-label-md text-label-md transition-all duration-200 active:scale-95 text-center bg-surface-container-lowest text-primary-container shadow-sm" id="tab-btn-geral" onclick="switchTab('geral')" type="button">
+        Visão geral
+      </button>
+<button class="tab-button flex-1 py-2 rounded-lg font-label-md text-label-md transition-all duration-200 active:scale-95 text-center text-on-surface-variant hover:text-on-surface" id="tab-btn-chat" onclick="switchTab('chat')" type="button">
+        Chat
+      </button>
+<button class="tab-button flex-1 py-2 rounded-lg font-label-md text-label-md transition-all duration-200 active:scale-95 text-center text-on-surface-variant hover:text-on-surface" id="tab-btn-materiais" onclick="switchTab('materiais')" type="button">
+        Materiais
+      </button>
+<button class="tab-button flex-1 py-2 rounded-lg font-label-md text-label-md transition-all duration-200 active:scale-95 text-center text-on-surface-variant hover:text-on-surface" id="tab-btn-participantes" onclick="switchTab('participantes')" type="button">
+        Membros
+      </button></div>
+</div>
+<!-- ========================================== -->
+<!-- CONTEÚDO 1: VISÃO GERAL                   -->
+<!-- ========================================== -->
+<div class="tab-panel flex flex-col px-margin py-space-md gap-space-lg" id="tab-panel-geral">
+<!-- Banner de Status de Inscrição Interativo -->
+<div class="flex items-center justify-between gap-space-sm p-space-md rounded-xl bg-surface-container text-on-surface shadow-sm" id="join-status-banner">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</span>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Você é membro deste grupo</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Notificações e materiais sincronizados</p>
+</div>
+</div>
+<button class="text-secondary font-label-sm text-label-sm underline hover:opacity-80 shrink-0" onclick="toggleMembership()" type="button">
+        Alternar
+      </button>
+</div>
+<!-- Cards de Métricas Rápidas (Bento) -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1">
+<div class="flex items-center justify-between text-secondary">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container font-semibold">12 vagas</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-1">12 alunos</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Turma completa</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1">
+<div class="flex items-center justify-between text-primary">
+<span class="material-symbols-outlined text-[22px]">school</span>
+<span class="font-label-sm text-label-sm text-primary-container font-semibold">Nível 2</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-1">Ens. Médio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Foco ENEM / Vest</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1">
+<div class="flex items-center justify-between text-secondary">
+<span class="material-symbols-outlined text-[22px]">schedule</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed px-1.5 py-0.5 rounded">Hoje</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-1">18:00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sessão ao vivo</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1">
+<div class="flex items-center justify-between text-on-tertiary-container">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container font-semibold">+18 msgs</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-1">Alta energia</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ativo nesta tarde</span>
+</div>
+</div>
+<!-- Sobre o Grupo -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">info</span>
+        Sobre o grupo
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Grupo criado para estudantes que querem praticar equações, resolver exercícios e compartilhar conhecimentos.
+      </p>
+<div class="pt-space-xs">
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-wider block mb-1">Nosso Objetivo</span>
+<p class="font-body-md text-body-md text-on-surface">
+          Revisar conteúdos essenciais, resolver listas semanais e apoiar estudantes com dúvidas pontuais antes das provas.
+        </p>
+</div>
+</div>
+<!-- Card de Destaque: Próximo Encontro -->
+<div class="relative overflow-hidden p-space-lg rounded-xl bg-primary-container text-on-primary shadow-md flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/15 backdrop-blur-md text-secondary-fixed text-label-sm font-label-sm tracking-wide uppercase">
+            Próximo encontro
+          </span>
+<h3 class="font-headline-md text-headline-md text-on-primary font-bold mt-2">
+            Revisão de equações
+          </h3>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest/10 flex flex-col items-center justify-center text-center animate-badge-pulse">
+<span class="font-label-sm text-label-sm leading-none text-secondary-fixed">HOJE</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-primary leading-none mt-0.5">18h</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md font-body-sm text-body-sm text-primary-fixed-dim">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">alarm</span>
+          60 minutos
+        </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">group</span>
+          12 confirmados
+        </span>
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+          Google Meet
+        </span>
+</div>
+<button class="w-full h-11 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-surface-container-low active:scale-95 transition-all duration-200 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary">calendar_add_on</span>
+        Adicionar à minha agenda
+      </button>
+</div>
+<!-- Seção de Participantes em Destaque -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Participantes</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conheça os colegas de estudo</p>
+</div>
+<button class="font-label-md text-label-md text-secondary hover:underline" onclick="switchTab('participantes')" type="button">
+          Ver todos (12)
+        </button>
+</div>
+<div class="grid grid-cols-2 gap-space-sm"><div class="flex items-center gap-space-xs p-2 rounded-lg bg-surface-container-low active:scale-95 transition-all duration-200 cursor-pointer">
+<img class="w-9 h-9 rounded-full object-cover shrink-0" data-alt="Portrait of a friendly Brazilian female high school student smiling with curly hair in a clean well-lit study room with blue accent lighting, natural modern collegiate photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZvOHhiUSdlqbDOGM4aAAxUGWWa3wle1w3gKrMha3l1jpW28t6VvjlIRvwMiroZoZRLhY99KtCIY1auYMYmijSeYFwGGyjvw1uubYUHUkpJNzCR3DB7NI3VBFSo99omaSlYJq03tB6pMRFqscly1Chrt4Qv8Vcoi1eIJ_anaraDqDmuZ243aVJddy_Dh1VfqU8lFvFbSvAAo3j3hlWYwqIlp_ynafVM2bMvcUaYeP3j9Jdgb6deKuw">
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Ana Souza</p>
+<span class="font-label-sm text-label-sm text-secondary truncate block">Admin • 3º ano</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs p-2 rounded-lg bg-surface-container-low active:scale-95 transition-all duration-200 cursor-pointer">
+<img class="w-9 h-9 rounded-full object-cover shrink-0" data-alt="Portrait of a young male Brazilian student wearing glasses and dark hoodie in a university library setting with notebooks on table, realistic collegiate editorial look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArMAFLrZV74qz4gpIvYov85HwXyjIpgvVscocTLXeilWxNY150t7D3cOU6r6bq-ZeZ2xxmR9U1cfFGG0t1zyggOiCSleIC_ycm4IKP3G20X9_HgwLSuXsdSxISwR5PimoK8oAGsy4WKbIYiUFpexmLS61xC5-1yCwL1k0FJHtoDTIfiJXr8gBXn3bwbi9_DT_vZSHQ3ovo7YI39tadRgbs_xR0n8L_hf4Z4d4LVOHfnfN_cQLrrhLd">
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Pedro H.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate block">Estudante</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs p-2 rounded-lg bg-surface-container-low active:scale-95 transition-all duration-200 cursor-pointer">
+<img class="w-9 h-9 rounded-full object-cover shrink-0" data-alt="Portrait of a young Latin female student with ponytail holding a pencil smiling warmly in casual collegiate environment with soft sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeBlWiWB46h2O4ZubW5q-boEIFloZ3Dsh1NL00GbyEEPHpSCuJDX497G9MX1VUnkOPsWLXv7RdWd8sU98S7I3UmLvgpkuNDSkY0Ta-QoSZji1tFJxeN8f4TYKWaiGJ2UdOrkobEVBHChVRwCwIvoM3xf8mmQkJPjqUvqbIqWJ_uPLXsz3RIkCSl8qWT2BGJlsCDo_23ZKGHRIp8MIpw9PSs4EspGl_cxQCGprGeaWO3B9QNO4-9gOQ">
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Mariana C.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate block">Estudante</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs p-2 rounded-lg bg-surface-container-low active:scale-95 transition-all duration-200 cursor-pointer" onclick="switchTab('participantes')">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md flex items-center justify-center font-bold shrink-0">
+            +8
+          </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Outros 8</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate block">Estudantes</span>
+</div>
+</div></div>
+</div>
+<!-- Materiais Recentes -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Materiais recentes</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Compartilhados esta semana</p>
+</div>
+<button class="font-label-md text-label-md text-secondary hover:underline" onclick="switchTab('materiais')" type="button">
+          Ver acervo
+        </button>
+</div>
+<div class="flex flex-col gap-space-xs"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Lista de exercícios — Equações</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">PDF • 1.2 MB</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-secondary font-label-md text-label-md hover:bg-secondary-fixed active:scale-95 transition-all duration-200 shrink-0" type="button">
+            Abrir
+          </button>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Resumo de Equações do 2º grau</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">DOC • 850 KB</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-secondary font-label-md text-label-md hover:bg-secondary-fixed active:scale-95 transition-all duration-200 shrink-0" type="button">
+            Abrir
+          </button>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Material de revisão completo</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">PDF • 4.5 MB</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-secondary font-label-md text-label-md hover:bg-secondary-fixed active:scale-95 transition-all duration-200 shrink-0" type="button">
+            Abrir
+          </button>
+</div></div>
+</div>
+<!-- Barra de Ação Principal da Visão Geral -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm" id="cta-container"><div class="flex flex-col gap-space-xs" id="cta-joined-state">
+<button class="w-full h-12 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary active:scale-95 transition-all duration-200 shadow-md" onclick="switchTab('chat')" type="button">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+          Acessar Chat do grupo
+        </button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">
+          Você já faz parte. Participe das dúvidas em tempo real!
+        </p>
+</div>
+<div class="hidden flex flex-col gap-space-xs" id="cta-unjoined-state">
+<button class="w-full h-12 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:opacity-95 active:scale-95 transition-all duration-200 shadow-md" onclick="toggleMembership()" type="button">
+<span class="material-symbols-outlined text-[20px]">group_add</span>
+          Entrar no grupo
+        </button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">
+          Você poderá conversar com os participantes e acessar todos os arquivos.
+        </p>
+</div></div>
+</div>
+<!-- ========================================== -->
+<!-- CONTEÚDO 2: CHAT DO GRUPO                  -->
+<!-- ========================================== -->
+<div class="tab-panel hidden flex flex-col px-margin py-space-sm" id="tab-panel-chat">
+<!-- Cabeçalho do Chat -->
+<div class="p-space-sm px-space-md mb-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-3 h-3 rounded-full bg-on-tertiary-container animate-pulse shrink-0"></div>
+<div class="min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Sala de Estudos — Equações</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">12 membros online e ativos</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</button>
+</div>
+<!-- Timeline de Mensagens -->
+<div class="flex flex-col gap-space-md mb-space-lg">
+<!-- Divisor de dia -->
+<div class="flex items-center justify-center my-1">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+          Hoje, 24 de Outubro
+        </span>
+</div>
+<!-- Mensagem 1: Ana Souza -->
+<div class="flex items-start gap-space-xs max-w-[85%] self-start">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" data-alt="Close-up portrait avatar of Ana Souza, high school female student smiling with glasses and friendly expressive expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8noUx9ghHQwGJ75cn6K7uhJYREyiIi0utzp92sU63Dj7V8SfsZGw4pG7jGScpv9DthtvW8YyCGGZBEM0CGpQffiksPTYXUR1q-XgkaO_0IkCx2sV0ed6xukylc8sUAUCYKoFZf_WYYAXi6T-v4e4BHPC6up11KkQnIqIMZMMosfcaIAOjxRjzwzNOjQngSgsD9xtUsBO831blZfLoUVaGAHUCKYiiCr7l-KMBHwAEfkhXpKl_OshX">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1.5 mb-1 px-1">
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Ana Souza</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container bg-surface-container px-1 rounded text-[10px]">Admin</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">17:15</span>
+</div>
+<div class="p-space-md rounded-2xl rounded-tl-sm bg-surface-container-lowest text-on-surface shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">
+              Alguém conseguiu resolver a questão 12 da lista? Travei na simplificação da raiz cúbica.
+            </p>
+</div>
+</div>
+</div>
+<!-- Mensagem 2: Pedro Henrique -->
+<div class="flex items-start gap-space-xs max-w-[85%] self-start">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" data-alt="Close-up portrait avatar of Pedro Henrique, young male student with short haircut smiling casually" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2xffoA0LQKCi7J9YoA54KfR-4ZRlkCR-XHXrK7VJ3bT7VSHGUhWiq6b3MphOXKzoxqIsML36ElAqnWBCACpS2dx8upTN-zgVvkfoRVPBsMlffufV744x7FyE-8TZES3Htbmf2s0JRGCX9_tepKSMxkEwqTadHzIH4bAGWEFeNXp-PzSZQqDiJE3j8nRq3WkCk_Xu6QzlUfYyKp78ZikVDbwZtexgWM96BpWcBdkrL3xZomIHiwhKE">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1.5 mb-1 px-1">
+<span class="font-label-sm text-label-sm font-semibold text-primary">Pedro Henrique</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">17:18</span>
+</div>
+<div class="p-space-md rounded-2xl rounded-tl-sm bg-surface-container-lowest text-on-surface shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">
+              Consegui! Posso explicar como fiz na chamada de hoje ou mandar a foto do rascunho aqui. Você fatorou antes?
+            </p>
+</div>
+</div>
+</div>
+<!-- Mensagem 3: Mariana Costa -->
+<div class="flex items-start gap-space-xs max-w-[85%] self-start">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" data-alt="Close-up portrait avatar of Mariana Costa, young female student with braided hair smiling brightly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-DUMcB-rjQqkYDNAcdufMLt2caUSCR0EBqnrGygV-tnaZJvX7Rc2zAQ6dtOih5pTVwYqPdjfPaVTRyszZkWMcmaIyFpTI0vXvAfrcUCVcY4ChRmG7x4DuuRoSTPx1IN-fYynO6sjLyuV-tTzxsNF2RzUOMK8Ir1Gexpq4ax-XbwlXfAKjWdiaMpKYgL8TpR_7iwRLEdUeblTVeRer8UQhBCbIAmik9FMfUlaE0N9aZekyj9XeEVTb">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1.5 mb-1 px-1">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">Mariana Costa</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">17:21</span>
+</div>
+<div class="p-space-md rounded-2xl rounded-tl-sm bg-surface-container-lowest text-on-surface shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">
+              Eu também estava com dúvida nessa questão! Vamos revisar no encontro das 18h? Vai ajudar muito! 🙌
+            </p>
+</div>
+</div>
+</div>
+<!-- Mensagem 4: Usuário Atual (Direita) -->
+<div class="flex items-end flex-col max-w-[85%] self-end">
+<div class="flex items-baseline gap-1.5 mb-1 px-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">17:24</span>
+<span class="font-label-sm text-label-sm font-semibold text-primary-container">Você</span>
+</div>
+<div class="p-space-md rounded-2xl rounded-tr-sm bg-primary-container text-on-primary shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">
+            Perfeito pessoal, também preparei duas dúvidas de sistemas lineares para vermos juntos!
+          </p>
+</div>
+<span class="material-symbols-outlined text-[14px] text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+<!-- Caixa de Envio de Mensagem -->
+<div class="p-2 rounded-2xl bg-surface-container-lowest shadow-md flex items-center gap-space-xs sticky bottom-1">
+<button aria-label="Anexar arquivo" class="w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-surface-container transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[22px]">attach_file</span>
+</button>
+<input class="flex-1 bg-surface-container-low px-3.5 py-2.5 rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all" placeholder="Digite uma mensagem..." type="text">
+<button aria-label="Enviar mensagem" class="w-11 h-11 rounded-xl bg-secondary text-on-secondary flex items-center justify-center hover:opacity-90 active:scale-95 transition-all shrink-0 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- ========================================== -->
+<!-- CONTEÚDO 3: MATERIAIS                      -->
+<!-- ========================================== -->
+<div class="tab-panel hidden flex flex-col px-margin py-space-md gap-space-md" id="tab-panel-materiais">
+<!-- CTA Superior para Compartilhar -->
+<div class="flex items-center justify-between gap-space-sm p-space-md rounded-xl bg-surface-container-high shadow-sm">
+<div class="min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Acervo Coletivo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">4 materiais verificados pelo grupo</p>
+</div>
+<button class="px-3.5 py-2 rounded-xl bg-secondary text-on-secondary font-label-md text-label-md flex items-center gap-1.5 hover:opacity-95 active:scale-95 transition-all shadow-sm shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+        Compartilhar
+      </button>
+</div>
+<!-- Lista de Materiais -->
+<div class="flex flex-col gap-space-sm"><!-- Item 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm inline-block mb-1">Exercícios</span>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold leading-tight">Lista de exercícios — Equações de 1º e 2º Grau</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">PDF • 1.2 MB • Enviado por Ana Souza</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-secondary font-label-md text-label-md hover:bg-secondary-fixed active:scale-95 transition-all duration-200 shrink-0" type="button">
+            Abrir
+          </button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">description</span>
+</div>
+<div class="min-w-0">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm inline-block mb-1">Resumo Teórico</span>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold leading-tight">Resumo da matéria — Fórmulas &amp; Propriedades Básicas</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">DOC • 850 KB • Enviado por Pedro H.</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-secondary font-label-md text-label-md hover:bg-secondary-fixed active:scale-95 transition-all duration-200 shrink-0" type="button">
+            Abrir
+          </button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+</div>
+<div class="min-w-0">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed-dim/30 text-on-tertiary-container font-label-sm text-label-sm inline-block mb-1">Apostila Completa</span>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold leading-tight">Apostila de revisão — Módulo Completo Álgebra</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">PDF • 4.5 MB • Enviado por Mariana C.</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-secondary font-label-md text-label-md hover:bg-secondary-fixed active:scale-95 transition-all duration-200 shrink-0" type="button">
+            Abrir
+          </button>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">smart_display</span>
+</div>
+<div class="min-w-0">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm inline-block mb-1">Vídeo-Aula</span>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold leading-tight">Resolução passo a passo da Prova anterior</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Vídeo MP4 • 15 min • Enviado por Ana Souza</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-secondary font-label-md text-label-md hover:bg-secondary-fixed active:scale-95 transition-all duration-200 shrink-0" type="button">
+            Abrir
+          </button>
+</div>
+</div></div>
+</div>
+<!-- ========================================== -->
+<!-- CONTEÚDO 4: PARTICIPANTES                  -->
+<!-- ========================================== -->
+<div class="tab-panel hidden flex flex-col px-margin py-space-md gap-space-md" id="tab-panel-participantes">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">12 estudantes no grupo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Turma colaborativa ativa de matemática</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+        Capacidade: 15
+      </span>
+</div>
+<div class="flex flex-col gap-space-xs"><!-- 1. Ana Souza (Admin) -->
+<div class="p-space-sm px-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Portrait photo avatar of student Ana Souza, focused and smiling friendly Brazilian teen with dark curls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAST_JttnYCig2tmq7e3lUws7SRa0OkZ1aWfNU9bYgjT_mWZ_BLW24WA_dkfaWgN35CdFduAM4sw82njWjEP694oKvNPKeERAkM2u2jsJbzgwqxnY_qwGXsMgJG6wMnkz9EpCs3uIXiwxA1IQ9j8lIUUaGTn0DLEv2VCRAvbnykG3Bq8C57x-BKY58o_e1eie29fUtpojonAULJEeBGEBk3Bk8RELAuKSW8z4ilcGRXMgpiPztLdmKN">
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-on-tertiary-container ring-2 ring-surface"></span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Ana Souza</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Admin</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Estudante • 3º ano EM</p>
+</div>
+</div>
+<button aria-label="Enviar mensagem para Ana Souza" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+<!-- 2. Pedro Henrique -->
+<div class="p-space-sm px-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Portrait photo of Pedro Henrique young student in a modern school room setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8HrrQJtMueODfPsm4U1QovyQqchf_HpWm_D-wRyZHU_zZUIt5ZLd2S81NHWd6M3YQeJnugv0hDqMCKVS_SPmupkagYNX2KxSqamGAszh6Q0TKYX0AXnMfWsoFg7Psu_hLFwpZyWydqH1qe_WYl0h21pVUnBkzX4DjBsIUkj4GxDj3-S9Js1RvNUK-HdfCLZrfTOkXKqA_jLsynVqhxgpziQJYtAgOsaC99NCh6Qjvd_HeKaeBwudh">
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-on-tertiary-container ring-2 ring-surface"></span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Pedro Henrique</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Membro</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Estudante • 2º ano EM</p>
+</div>
+</div>
+<button aria-label="Enviar mensagem para Pedro Henrique" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+<!-- 3. Mariana Costa -->
+<div class="p-space-sm px-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Portrait photo of Mariana Costa, Brazilian teen student with happy smiling expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu9_WZJPnx15K-KJYhyiJ2E9iIjZPmhR-nFmwbcMjs-N0pUZ01hgIvaRl4ewDsC9I1ltu_359yFLKtJDyArPYoaS7MApwgGup6lboYPmeyT2bNs5USpHfNvSWo_5eM6QIFtGAKqAXrYfCtj9DCVx8DoD6jQlmi5Ek4UmzxexM0fTdUVy18Sb1OZCtOZkOGRfKuPzWRL_kwYL1OaqsexSat6_a05uXF_HoKRrbte9kx8QzQy-K6ZCdx">
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-on-tertiary-container ring-2 ring-surface"></span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Mariana Costa</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Membro</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Estudante • 3º ano EM</p>
+</div>
+</div>
+<button aria-label="Enviar mensagem para Mariana Costa" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+<!-- 4. João Lucas -->
+<div class="p-space-sm px-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Portrait photo of Joao Lucas, male high school student smiling with headphones around neck" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2zl4azhJzr-lxoDUoLlq5Xu7Z6KVmNBW76EqRLEpwqZ08X8VjG-RHlyq712Tj7n9NaJG_SlXjAURXKWVUFqtSQPSjuWxLqhLQdbpdj5C5vMQkNVSm2imxsnoI-SYamssuFFeGc9WQlKS11UAQIAzyj42aksN7mdFgBNYlTIab7p1-JDKgvXQGoz9b3SjatYtxIrruCpEQ8mUzTCor1fcp63unBISaS9GHgnimG1WD_-SqZBuQcOO0">
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-outline-variant ring-2 ring-surface"></span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">João Lucas</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Membro</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Estudante • 2º ano EM</p>
+</div>
+</div>
+<button aria-label="Enviar mensagem para João Lucas" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+<!-- 5. Lucas Mendes -->
+<div class="p-space-sm px-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Portrait photo of Lucas Mendes, male teen student with warm grin in study group setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmVqi7EKnc7ijK6HjZbQfj-sFEWnxgigVvfWtH-HcW280k4EDMqkMzRYZ9ppwMvSF1B4-ltHJuT-3C_1whVQsgTqXk-JClZydw-IPqujnAmqKhb25eERLj8sflBBplfIhcx7-5AGu-PFtBRxFkMnufQZGAzofF1EssOhLYH0Zc26kGkvjTygZGV2mrHx04vHcPise5MwAQUbMKS4_HNFsW7ohlp-iVLsHY1vA-ciYoumaTKgJnf-A7">
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-on-tertiary-container ring-2 ring-surface"></span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Lucas Mendes</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Membro</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Estudante • 1º ano EM</p>
+</div>
+</div>
+<button aria-label="Enviar mensagem para Lucas Mendes" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+<!-- 6. Beatriz Lima -->
+<div class="p-space-sm px-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors duration-200">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Portrait of Beatriz Lima, bright female high school student smiling in natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbF7mLStEI1oLFbRVPCT0P7wK8G2VvN0cgVlkJ_luLVkuH9QN5qQIIDetKqs43waL73wJbkRQ5_P8IPwFCIJNq3Qio1i9E9ZNaXdMquZy0uI11I_lwdU7hWVRvMN53qKM56EA8dHh784rTcWrJVl__rYmiY25RDHiaZZLCR1uzTgrc5Ofb1_ZWRUn9ig6PZR-Eh89mw98d9EHNieROBxnBP4QcE0zSRGptDVl-h_53m_Q5FNDPbtrH">
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-outline-variant ring-2 ring-surface"></span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Beatriz Lima</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Membro</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Estudante • 3º ano EM</p>
+</div>
+</div>
+<button aria-label="Enviar mensagem para Beatriz Lima" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div></div>
+</div>
+</div>
+<script>
+  function switchTab(tabId) {
+    const tabs = ['geral', 'chat', 'materiais', 'participantes'];
+    tabs.forEach(function(id) {
+      const panel = document.getElementById('tab-panel-' + id);
+      const btn = document.getElementById('tab-btn-' + id);
+      if (!panel || !btn) return;
+
+      if (id === tabId) {
+        panel.classList.remove('hidden');
+        btn.classList.add('bg-surface-container-lowest', 'text-primary-container', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant');
+      } else {
+        panel.classList.add('hidden');
+        btn.classList.remove('bg-surface-container-lowest', 'text-primary-container', 'shadow-sm');
+        btn.classList.add('text-on-surface-variant');
+      }
+    });
+  }
+
+  let isMember = true;
+  function toggleMembership() {
+    isMember = !isMember;
+    const banner = document.getElementById('join-status-banner');
+    const joinedState = document.getElementById('cta-joined-state');
+    const unjoinedState = document.getElementById('cta-unjoined-state');
+
+    if (isMember) {
+      if (banner) banner.classList.remove('hidden');
+      if (joinedState) joinedState.classList.remove('hidden');
+      if (unjoinedState) unjoinedState.classList.add('hidden');
+    } else {
+      if (banner) banner.classList.add('hidden');
+      if (joinedState) joinedState.classList.add('hidden');
+      if (unjoinedState) unjoinedState.classList.remove('hidden');
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(15,23,42,0.06)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="inicio" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-sm text-label-sm">Início</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="grupos" href="#"><span class="material-symbols-outlined text-[24px]">groups</span><span class="font-label-sm text-label-sm">Grupos</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="materiais" href="#"><span class="material-symbols-outlined text-[24px]">folder_shared</span><span class="font-label-sm text-label-sm">Materiais</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="agenda" href="#"><span class="material-symbols-outlined text-[24px]">calendar_today</span><span class="font-label-sm text-label-sm">Agenda</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="perfil" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-sm text-label-sm">Perfil</span></a></div></nav>
+
+</body></html>

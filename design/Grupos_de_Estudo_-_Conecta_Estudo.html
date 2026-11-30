@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'on-secondary': '#ffffff', 'on-surface': '#131b2e', 'background': '#faf8ff', 'primary': '#00236f', 'secondary': '#006398', 'on-primary-fixed-variant': '#264191', 'surface-tint': '#4059aa', 'on-error': '#ffffff', 'on-error-container': '#93000a', 'outline-variant': '#c5c5d3', 'on-secondary-container': '#00476e', 'tertiary-container': '#004a31', 'secondary-fixed-dim': '#93ccff', 'on-background': '#131b2e', 'tertiary-fixed-dim': '#4edea3', 'on-tertiary': '#ffffff', 'on-tertiary-fixed-variant': '#005236', 'surface-dim': '#d2d9f4', 'surface-bright': '#faf8ff', 'inverse-primary': '#b6c4ff', 'tertiary': '#00311f', 'on-primary-fixed': '#00164e', 'error-container': '#ffdad6', 'surface-container-lowest': '#ffffff', 'on-surface-variant': '#444651', 'on-tertiary-container': '#27c38a', 'surface-variant': '#dae2fd', 'on-tertiary-fixed': '#002113', 'primary-container': '#1e3a8a', 'on-primary': '#ffffff', 'error': '#ba1a1a', 'surface-container': '#eaedff', 'on-primary-container': '#90a8ff', 'secondary-fixed': '#cce5ff', 'surface-container-low': '#f2f3ff', 'tertiary-fixed': '#6ffbbe', 'surface': '#faf8ff', 'surface-container-highest': '#dae2fd', 'surface-container-high': '#e2e7ff', 'inverse-surface': '#283044', 'secondary-container': '#5bb8fe', 'on-secondary-fixed-variant': '#004b73', 'inverse-on-surface': '#eef0ff', 'outline': '#757682', 'on-secondary-fixed': '#001d31', 'primary-fixed-dim': '#b6c4ff', 'primary-fixed': '#dce1ff' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'margin': '1.25rem', 'gutter': '1rem', 'space-xs': '0.25rem', 'space-xl': '2rem', 'space-md': '1rem', 'space-lg': '1.5rem', 'space-sm': '0.5rem' }, fontFamily: { 'label-sm': ['Inter'], 'headline-lg': ['Plus Jakarta Sans'], 'display-lg-mobile': ['Plus Jakarta Sans'], 'body-lg': ['Inter'], 'body-md': ['Inter'], 'label-md': ['Inter'], 'headline-sm': ['Plus Jakarta Sans'], 'label-lg': ['Inter'], 'display-lg': ['Plus Jakarta Sans'], 'headline-md': ['Plus Jakarta Sans'], 'body-sm': ['Inter'] }, fontSize: { 'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }], 'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }], 'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }], 'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }], 'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }], 'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }], 'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Brand logo. - Primary color: #1e3a8a - Font: plusJakartaSans - Mode: light - Roundness: rounded-md" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1VchlT2pAAjR18Fv3ozbf7FRr9LA7GQk8rYI5je_6v0wP8lUY0NhiFvYIr0WxcVIgCJj-90oPu-e_xDNrC6K7IK4BWGUh8bYnJpCDumsiSmmmlZp2QHEBdjWT0UiZfkpcK8WNT7mxvBpjbo60A34S7USEh0qZTWqjBHgNSjLEHcY49HM-rrqD6buDLoPCKu12rRM1MmfiPwN7gVk6qc40vPKH8puO8GMdQ_TLM9VKb7I0C5UbVDMeUQkg"/><div class="flex flex-col truncate"><span class="font-headline-sm text-headline-sm text-primary-container truncate leading-none">Conecta Estudo</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">Grupos</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notificações" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><button aria-label="Abrir Perfil" class="w-11 h-11 flex items-center justify-center rounded-full hover:opacity-90 transition-opacity" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1WKEXRQxkW8XhWEzanvAEeMxcstTDD_HfvbxTApT1yAyI4nndDu_st7p3G3z_3kx9uFP7sI8eCkgKrRpEeSBcVL-iJ7nWgJUaDPQ_8-eJ53swuj-eI1t49tBcHNJwJh4CahtTymB_Zl3qhP9vV-dsWCePsL-FPs7gVV9U1tXkngjKNqL2qmBKlRLpTnoIFlgTUA_1ne_oMLvsmHcgwtcO8yulvPCuU8QmWYD8mdMaWI7Srn2bzTrFG8FA"/></button></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-24"><div class="flex flex-col w-full">
+<div class="px-margin pt-4 pb-2 flex flex-col gap-1">
+<div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">diversity_3</span>
+<span class="font-label-sm text-label-sm">Comunidade Ativa</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">Grupos de estudo</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Encontre estudantes que querem aprender junto com você.</p>
+</div>
+<div class="px-margin pt-3 pb-2 flex flex-col gap-3">
+<div class="flex flex-col gap-1.5">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline text-[22px] pointer-events-none">search</span>
+<input class="w-full h-12 pl-12 pr-10 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-sm transition-all" id="search-input" placeholder="Pesquisar grupos..." type="text"/>
+<button class="hidden absolute right-3 w-7 h-7 flex items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant hover:text-on-surface" id="clear-search-btn">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant px-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">info</span>
+        Busque por nome do grupo, matéria ou tema de estudo
+      </p>
+</div>
+<button class="w-full h-12 px-4 rounded-xl bg-primary-container text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-md hover:bg-primary transition-colors active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[20px]">group_add</span>
+<span>+ Criar grupo</span>
+</button>
+</div>
+<div class="pt-2 pb-3">
+<div class="flex gap-2 px-margin overflow-x-auto no-scrollbar scroll-smooth" id="filter-container">
+<button class="filter-chip shrink-0 px-4 h-9 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all flex items-center gap-1.5" data-subject="all">
+<span class="material-symbols-outlined text-[16px]">apps</span>
+<span>Todos</span>
+</button>
+<button class="filter-chip shrink-0 px-4 h-9 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center gap-1.5" data-subject="matematica">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+<span>Matemática</span>
+</button>
+<button class="filter-chip shrink-0 px-4 h-9 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center gap-1.5" data-subject="biologia">
+<span class="material-symbols-outlined text-[16px]">eco</span>
+<span>Biologia</span>
+</button>
+<button class="filter-chip shrink-0 px-4 h-9 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center gap-1.5" data-subject="historia">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>História</span>
+</button>
+<button class="filter-chip shrink-0 px-4 h-9 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center gap-1.5" data-subject="portugues">
+<span class="material-symbols-outlined text-[16px]">stylus_note</span>
+<span>Português</span>
+</button>
+<button class="filter-chip shrink-0 px-4 h-9 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center gap-1.5" data-subject="fisica">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Física</span>
+</button>
+<button class="filter-chip shrink-0 px-4 h-9 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all flex items-center gap-1.5" data-subject="quimica">
+<span class="material-symbols-outlined text-[16px]">science</span>
+<span>Química</span>
+</button>
+</div>
+</div>
+<div class="px-margin pt-2 pb-1 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Grupos disponíveis</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-primary-fixed-variant font-label-sm text-label-sm" id="counter-badge">
+        4 grupos encontrados
+      </span>
+</div>
+<button aria-label="Alternar exibição" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" id="toggle-view-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+</button>
+</div>
+<div class="px-margin pt-3 pb-8 flex flex-col gap-4" id="groups-list">
+<div class="group-card w-full rounded-2xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col gap-3" data-name="matemática equações" data-subject="matematica" data-topic="equações resolver exercícios cálculo">
+<div class="flex items-start justify-between gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+<span>Matemática</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Inscrições abertas</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Matemática — Equações</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Grupo para praticar equações, resolver exercícios e tirar dúvidas.</p>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2 overflow-hidden">
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Close-up portrait of a cheerful Latin female student wearing round glasses smiling warmly with soft daylight in a university library." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmSt_QTi4USTVLwk8TKukCx3zPUMvmkzqwEmRA1XZ5PRg8QZyTInM71YyP7_nkR_aNSbq2nAh6WAlWHQomIhN3XQb-l9E2amXEyqDJMXsEmZzQ4e4todKhNhTOZa3gpGNa5nseS4CLTHzK6sOVunzIlREg73GomxUq8r8kGoivzPUV3teNYLeHZFYnFLs-VlMBJPFPcZiqfRqU3xZIw3X5DuPAQ81r4aWwW5Jgq5IiYssIrWQxEet5"/>
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Portrait of a young Brazilian male student in a relaxed navy blue hoodie sitting in a study lounge area." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3UgI1YZKzewKaOdXnKkJgyAT8aS9vTVH6B28TSdm2sRF6XLDfj5yftFM1fkryS-GVyqo-6HdpUuBlpWHBRqfoHSqgLHu6kWfZ1Tviv8wHzOQS6DPkfgu05tcmo_CjVDHgOHyeY_YLrMRQ91OX5KVakyPQGArU99fmxPycCs4H4YCVm78vExVJPttNbn4Pwb-Ik0J4GoDC8naSGWNI4BHzCQEjZt5-t2q02nOKfbdOA259FM3F7F8g"/>
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Warm portrait of a smiling female university student with curly hair holding academic books in modern study hall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWt9k1SRqe5_2BmR2_wG0pRPlDVJp2gPqcl8keIsJoMiMVJpOO0K2RAy1iqdJANs9ncAMqUmm_ibcUmR-43iu1jlX57oMLkp54GoLBIGr3CEKSzQ4i4ZX9VpFx3CuAfFc7aSgjfC1SxpOSrb9-8saMfDtuLDEEyoL1l0OaZLAp7box8KFCCXCTKJnIclAzJotBNxTE1aedmtsX1_ntEc3D2gTtS5tqZZAXmAdXsRhAbw9E6mEUXjrh"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">12 participantes</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[17px] text-secondary">school</span>
+<span>Ensino Médio</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[17px]">schedule</span>
+<span>Hoje, 18:00</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t-0">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">forum</span>
+<span>Chat ativo no app</span>
+</div>
+<button class="h-10 px-4 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center gap-1 shadow-sm hover:bg-on-secondary-container transition-colors active:scale-95" type="button">
+<span>Ver grupo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="group-card w-full rounded-2xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col gap-3" data-name="biologia corpo humano" data-subject="biologia" data-topic="anatomia fisiologia sistemas corpo humano">
+<div class="flex items-start justify-between gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">eco</span>
+<span>Biologia</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Inscrições abertas</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Biologia — Corpo Humano</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Grupo para revisar os principais conteúdos sobre o corpo humano.</p>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2 overflow-hidden">
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Portrait of an enthusiastic young woman college student holding a digital tablet in a clean bright biology lab." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeBCJg3cVTQM87d-gX1j3awFmmFnTs0n6nqxUN-Nt45ShtUoMQqq3xX5j1ZkoH3wJK56AoLQAYglJlQ3Qq0MjFojwwdAy14fc06il0ADkzJoJbWevYMc62sgz3GnZErgyRefsKFaUpI-Fn8-bl2md6Z_zNQusUPPu2vlB9di2nBOnM_HQcEfCND6rn4C-Qqc71JjGG4msH41Op8lagejaW3pLzCy3caKuY7ar0SQeBLDLsyvB0k6bK"/>
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Friendly male medical student in dark t-shirt taking notes with natural sunlight streaming through campus windows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnq7Fmw86OFrVPBoKMjZU9-F5sNFt3JMcPR5DFRM-8Ancb2U7aaCO-V-uYZmf4QK7W5WZqCWPodIl1wGzTTrKX4EMy_FFXKhgXD6JXalvl6Pn1naHzJQMCQB826S53CwNB0fGP11kfAC5-ycsxvfA5HM3UaVLN8At_0XpK_t8vfYrlQEkEmwCN6dKQlR2c37FKXRL7IylG6CCklq51z5cnF57kVJ5WVLRdAG_UNQ9BTB7IvjylREkc"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">8 participantes</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[17px] text-secondary">school</span>
+<span>Ensino Médio</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[17px]">schedule</span>
+<span>Amanhã, 16:00</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t-0">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">mic</span>
+<span>Chamada de voz agendada</span>
+</div>
+<button class="h-10 px-4 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center gap-1 shadow-sm hover:bg-on-secondary-container transition-colors active:scale-95" type="button">
+<span>Ver grupo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="group-card w-full rounded-2xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col gap-3" data-name="história brasil república" data-subject="historia" data-topic="história brasileira constituição política república">
+<div class="flex items-start justify-between gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>História</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Inscrições abertas</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">História — Brasil República</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Estude os principais acontecimentos da República brasileira.</p>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2 overflow-hidden">
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Portrait of an expressive young male student with glasses reading a thick history book inside an academic library." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRR8SwzIWBMHKOXQZzrBg_tFkubRu_qYEuMY-kmQzYDfRXwxso-z_QLBbM-YGv_7kZi1RUbh_xBTEImM4mRg4ERkDpYLMtj279QQOLMSI6M4jH7Z3KkJvswlo2avH0MbnmHENMBhcNA503XJ-Xiz8eXegK8SPCO7MxE9ArqHGPQF0Vq--jlbisMHtowBbqEVhbs4BMSpw4pZnuN3q-tOJOSDUyutNbNEko7KZJ3W5Gs17gdgWv6asg"/>
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Portrait of an energetic Afro-descendant female student smiling while participating in a collaborative study circle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdhEl70olCr7sIrdvbNVqFAHoM6xXEtU6NK68fYJsQ_QuH_nstVprjafYlTUVtTMlpGL4Th3JcgjmHj-ZuErXrCQMyrsewEQFT4y3vT10z_QniYd_pES27RrxiV26YJJS2FgScQY2x1YELzBuoqIVJVZgZ8L-XjD1vNrs77lJ8rEOlEMomVRqFkhdXoVAEwN89s4JJvbhHKnlM6s16FSYtKL_5nVn2PEMHYMlklcieUrBX7pogPvLe"/>
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Young Latin student in modern classroom with yellow notebook, soft bokeh background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfOTOBBAv85Xux-HL2Ly21MD9AWDBT0xBUftX2ULhJTuz-Nn3r30XUaYDu7494sQbYyDfFP52vIX3SwrAq3HLaBzWHrTnTnDaIh2QgbTUO49MljZ4m7JtHKYC5nSorZECLEquhX1v3teqVhen5s679KqAH_2VgydNgp_xUsFvAZr2HKS4M4dWKqviUb21TGWrYirO13etLkOJ7qdSdXpp43Dy6Z6jnsdDUMWH9iIBhyEbtSFBKjTgl"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">15 participantes</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[17px] text-secondary">school</span>
+<span>Ensino Médio</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[17px]">schedule</span>
+<span>Quarta-feira, 19:00</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t-0">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">description</span>
+<span>Resumos compartilhados</span>
+</div>
+<button class="h-10 px-4 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center gap-1 shadow-sm hover:bg-on-secondary-container transition-colors active:scale-95" type="button">
+<span>Ver grupo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="group-card w-full rounded-2xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col gap-3" data-name="química preparação para provas" data-subject="quimica" data-topic="química orgânica inorgânica exercícios simulados provas">
+<div class="flex items-start justify-between gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed-dim text-on-secondary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">science</span>
+<span>Química</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Inscrições abertas</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Química — Preparação para Provas</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Grupo focado em exercícios e revisão para provas de química.</p>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2 overflow-hidden">
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Portrait of a focused young student wearing protective safety goggles in a clean modern chemistry laboratory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgU5lYKbGyfurR3naGxfSgC1GZC7ZDZNJ5-8faFHdHf0Fp0Tj8dU-SG2xJJX7Hv_rTzS_6ntjaqlBvemy14z8cpZ3OQAtJfv1XUTaWjzo5uTHd1iJcdJQj7WFoI_UJVcgfQ_DxQsQogXJ7U-ANKe0wAK2VCLO5TAMttZQ-BxaWB2jr807DqU6jNmJyKCkaCQcwscciLgA3Kc3vA_9gJQTkLSlflwuFUcnfLqHaXwxqxXvQDieSQE-1"/>
+<img class="inline-block h-6 w-6 rounded-full object-cover shadow-sm" data-alt="Young female student smiling with a molecular model kit on a wooden desk with soft daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8HXzPtcHXycbk1l-iHqp2IfGcGt4bqvIVJWMM--P_YiXDvHnKVcuW4DV2FMeuAyoBCwfCq6NWfkWTtoSG_U4cvok-AQBIqgvpQNFiE16hi70dpYDmklWwAYdlUHqjiIu_rWlqRqbyrsCHeWOsypaNH_os4Mm2FuxkNMnRIU9fmI7a911_xEbka7Br1475iSN3yBAO56k0jb55ZjSCp8zDwGveauPOz0jd1Q6E-LCElTLerT6-7X_a"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">10 participantes</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[17px] text-secondary">school</span>
+<span>Ensino Médio</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[17px]">schedule</span>
+<span>Quinta-feira, 17:30</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t-0">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">quiz</span>
+<span>Simulados semanais</span>
+</div>
+<button class="h-10 px-4 rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center gap-1 shadow-sm hover:bg-on-secondary-container transition-colors active:scale-95" type="button">
+<span>Ver grupo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="hidden px-margin py-8 flex flex-col items-center justify-center text-center gap-3" id="empty-state">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[32px]">manage_search</span>
+</div>
+<div class="flex flex-col gap-1 max-w-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Nenhum grupo encontrado</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tente pesquisar outro nome ou escolher uma matéria diferente.</p>
+</div>
+<button class="mt-2 h-10 px-5 rounded-xl bg-secondary-fixed text-on-secondary-fixed font-label-lg text-label-lg flex items-center gap-2 hover:bg-secondary-fixed-dim transition-colors active:scale-95" id="reset-filters-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Limpar filtros</span>
+</button>
+</div>
+<div class="fixed right-4 bottom-20 z-40">
+<button aria-label="Criar novo grupo de estudo" class="h-12 px-4 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-2 shadow-xl hover:bg-primary transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="hidden sm:inline">Criar grupo</span>
+<span class="sm:hidden font-headline-sm text-headline-sm leading-none">+</span>
+</button>
+</div>
+</div>
+<script>
+  (function () {
+    const navItems = document.querySelectorAll('nav [data-path]');
+    navItems.forEach(el => {
+      if (el.getAttribute('data-path') === 'grupos') {
+        el.classList.remove('text-on-surface-variant');
+        el.classList.add('text-secondary', 'font-semibold');
+        const icon = el.querySelector('.material-symbols-outlined');
+        if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+      } else {
+        el.classList.remove('text-secondary', 'font-semibold');
+        el.classList.add('text-on-surface-variant');
+        const icon = el.querySelector('.material-symbols-outlined');
+        if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+      }
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-search-btn');
+    const chips = document.querySelectorAll('.filter-chip');
+    const groupCards = document.querySelectorAll('.group-card');
+    const emptyState = document.getElementById('empty-state');
+    const counterBadge = document.getElementById('counter-badge');
+    const resetBtn = document.getElementById('reset-filters-btn');
+
+    let activeFilter = 'all';
+
+    function filterGroups() {
+      const query = (searchInput.value || '').toLowerCase().trim();
+      let visibleCount = 0;
+
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      groupCards.forEach(card => {
+        const name = card.getAttribute('data-name') || '';
+        const subject = card.getAttribute('data-subject') || '';
+        const topic = card.getAttribute('data-topic') || '';
+
+        const matchesSubject = (activeFilter === 'all') || (subject === activeFilter);
+        const matchesQuery = !query || name.includes(query) || topic.includes(query) || subject.includes(query);
+
+        if (matchesSubject && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+        counterBadge.textContent = '0 grupos encontrados';
+      } else {
+        emptyState.classList.add('hidden');
+        counterBadge.textContent = `${visibleCount} ${visibleCount === 1 ? 'grupo encontrado' : 'grupos encontrados'}`;
+      }
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          c.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+
+        activeFilter = chip.getAttribute('data-subject') || 'all';
+        filterGroups();
+      });
+    });
+
+    searchInput.addEventListener('input', filterGroups);
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filterGroups();
+      searchInput.focus();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      activeFilter = 'all';
+      chips.forEach(c => {
+        if (c.getAttribute('data-subject') === 'all') {
+          c.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          c.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        } else {
+          c.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          c.classList.add('bg-surface-container', 'text-on-surface-variant');
+        }
+      });
+      filterGroups();
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(15,23,42,0.06)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="inicio" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-sm text-label-sm">Início</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 transition-colors text-secondary font-semibold" data-path="grupos" href="#"><span class="material-symbols-outlined text-[24px]">groups</span><span class="font-label-sm text-label-sm">Grupos</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="materiais" href="#"><span class="material-symbols-outlined text-[24px]">folder_shared</span><span class="font-label-sm text-label-sm">Materiais</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="agenda" href="#"><span class="material-symbols-outlined text-[24px]">calendar_today</span><span class="font-label-sm text-label-sm">Agenda</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 gap-0.5 text-on-surface-variant hover:text-secondary transition-colors" data-path="perfil" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-sm text-label-sm">Perfil</span></a></div></nav></body></html>

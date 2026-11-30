@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-fixed": "#002113", "secondary-container": "#5bb8fe", "outline-variant": "#c5c5d3", "error": "#ba1a1a", "surface-variant": "#dae2fd", "primary-fixed-dim": "#b6c4ff", "primary": "#00236f", "on-error-container": "#93000a", "inverse-surface": "#283044", "on-secondary-container": "#00476e", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#001d31", "on-background": "#131b2e", "on-secondary-fixed-variant": "#004b73", "inverse-on-surface": "#eef0ff", "surface-container-low": "#f2f3ff", "on-tertiary-fixed-variant": "#005236", "error-container": "#ffdad6", "on-primary-fixed": "#00164e", "on-surface": "#131b2e", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#264191", "primary-container": "#1e3a8a", "tertiary": "#00311f", "surface-container-high": "#e2e7ff", "on-primary-container": "#90a8ff", "background": "#faf8ff", "tertiary-container": "#004a31", "on-error": "#ffffff", "tertiary-fixed": "#6ffbbe", "surface-container": "#eaedff", "on-tertiary-container": "#27c38a", "surface-dim": "#d2d9f4", "primary-fixed": "#dce1ff", "tertiary-fixed-dim": "#4edea3", "on-secondary": "#ffffff", "surface": "#faf8ff", "secondary-fixed": "#cce5ff", "inverse-primary": "#b6c4ff", "on-surface-variant": "#444651", "surface-tint": "#4059aa", "secondary-fixed-dim": "#93ccff", "surface-bright": "#faf8ff", "secondary": "#006398", "surface-container-highest": "#dae2fd", "on-primary": "#ffffff", "outline": "#757682" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-md": "1rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-xl": "2rem", "space-lg": "1.5rem" }, fontFamily: { "body-lg": ["Inter"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"] }, fontSize: { "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "display-lg-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "600" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }], "display-lg": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Voltar" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="Conecta Estudo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf4-UBAE_DdWscesnowdCTE7kWDbP8difzBUFcBWis5WMuuatYQWNmGfKN0MS2-U-FgvCQkTV6rnBph1xju-dVApsFq_6TFYunlBDkb6syGn8ERBf4NGrIFmmaMK5WUismKDOaSoV0kSrUcRl-9efTj9yh-rdxQjZcjvAoG4LGlJuPvQmV0Sr5gyMoIWK8Jch7SjC5pwCNl7O_TYyUfD8NaBSARe9_Q1cCoIYtNlIxepj0EtYdjTdP"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-space-xs">Novo Compromisso   Conecta Estudo</h1></div><div class="flex items-center"><button aria-label="Perfil" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK5n4Tbs-U5Hm2ib_5bho3WNiGhnL7wxEjZziUVt_L3UnsyG0X_vJZ91ISnGHVJ-OBqO4pNK6o7Dm_S0cIQqu9oFt9dJ6dYpzirWTWyr7n_8jQRErOJznmkC-P5H5DKLTS_8wooUgY12xj8oAKNpPY8GNlYZxiIo7DZUSySXj38f_cg0wnHLh-9VcNmkR4op20MoJU7M8DdaTDxc50qQhp1d0gSp7ioGnpkmnFMr0MxVp8cyhKSmpP"/></button></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<div class="px-margin pt-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]">edit_calendar</span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Planejamento acadêmico</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Adicionar compromisso</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Organize sua rotina de estudos e mantenha seus prazos em dia.</p>
+</div>
+<div class="mx-margin mt-space-md p-space-md rounded-xl bg-surface-container-high shadow-md transition-all duration-300 flex items-start gap-space-md relative overflow-hidden" id="toastSuccess">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center shrink-0 text-on-tertiary-container shadow-sm">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Compromisso adicionado! ✓</h4>
+<button aria-label="Fechar notificação" class="text-on-surface-variant hover:text-on-surface w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors" id="closeToast" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Seu compromisso foi sincronizado e adicionado à sua agenda escolar com sucesso.</p>
+<div class="mt-space-sm flex items-center gap-space-sm">
+<button class="h-8 px-3 rounded-lg bg-surface-container-lowest font-label-md text-label-md text-primary shadow-sm hover:bg-surface transition-all flex items-center gap-1.5" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+          Voltar para agenda
+        </button>
+</div>
+</div>
+</div>
+<form class="flex flex-col gap-space-lg px-margin mt-space-lg" id="appointmentForm" onsubmit="event.preventDefault();">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="titulo">Título do compromisso</label>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Obrigatório</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[20px] pointer-events-none">edit</span>
+<input class="w-full h-12 pl-10 pr-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md shadow-sm focus:bg-surface-container-lowest focus:outline-none focus:shadow-md transition-all" id="titulo" placeholder="Ex: Estudar para prova de Matemática" type="text" value="Revisão de Álgebra e Prova de Matemática"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-lg text-label-lg text-on-surface">Tipo de compromisso</label>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="type-chip flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm text-left transition-all" type="button">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary text-[18px]">📚</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md truncate">Encontro</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Grupo de estudo</span>
+</div>
+</button>
+<button class="type-chip active flex items-center gap-2.5 p-3 rounded-xl bg-primary text-on-primary shadow-md text-left transition-all" type="button">
+<span class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-[18px]">📝</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md truncate text-on-primary">Prova</span>
+<span class="font-body-sm text-body-sm text-on-primary-container truncate">Avaliação formal</span>
+</div>
+</button>
+<button class="type-chip flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm text-left transition-all" type="button">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary text-[18px]">📖</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md truncate">Estudo solo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Sessão individual</span>
+</div>
+</button>
+<button class="type-chip flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm text-left transition-all" type="button">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary text-[18px]">📌</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md truncate">Trabalho</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Entrega ou projeto</span>
+</div>
+</button>
+<button class="type-chip col-span-2 flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm text-left transition-all" type="button">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary text-[18px]">⚙️</span>
+<span class="font-label-md text-label-md">Outro tipo de atividade</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface">Data e Horário</label>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-secondary text-[20px] pointer-events-none">calendar_today</span>
+<input aria-label="Data" class="w-full h-12 pl-10 pr-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md shadow-sm focus:bg-surface-container-lowest focus:outline-none focus:shadow-md transition-all" type="text" value="08/10/2026"/>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-secondary text-[20px] pointer-events-none">schedule</span>
+<input aria-label="Horário" class="w-full h-12 pl-10 pr-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md shadow-sm focus:bg-surface-container-lowest focus:outline-none focus:shadow-md transition-all" type="text" value="14:30"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface">Duração</label>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">timer</span>
+          Término previsto: 15:30
+        </span>
+</div>
+<div class="flex flex-wrap gap-2 pt-1" id="durationChips">
+<button class="duration-pill h-9 px-3.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md transition-all hover:bg-surface-container-high" type="button">30 minutos</button>
+<button class="duration-pill active h-9 px-3.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all" type="button">1 hora</button>
+<button class="duration-pill h-9 px-3.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md transition-all hover:bg-surface-container-high" type="button">1 hora e 30 minutos</button>
+<button class="duration-pill h-9 px-3.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md transition-all hover:bg-surface-container-high" type="button">2 horas</button>
+<button class="duration-pill h-9 px-3.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md transition-all hover:bg-surface-container-high flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">more_time</span>
+          Personalizado
+        </button>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="groupSelect">Vincular a um Grupo de Estudos</label>
+<span class="font-body-sm text-body-sm text-outline">Opcional</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-secondary text-[20px] pointer-events-none">groups</span>
+<select class="w-full h-12 pl-10 pr-9 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm focus:outline-none appearance-none cursor-pointer" id="groupSelect">
+<option selected="" value="matematica">Matemática — Equações</option>
+<option value="fisica">Física — Dinâmica e Leis de Newton</option>
+<option value="quimica">Química Orgânica e Reações</option>
+<option value="none">Nenhum (Compromisso pessoal)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Sincronizar com membros</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">5 participantes notificados</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="descricao">Descrição / Observação</label>
+<div class="relative">
+<textarea class="w-full p-3.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md shadow-sm focus:bg-surface-container-lowest focus:outline-none focus:shadow-md transition-all resize-none" id="descricao" placeholder="Adicione uma observação..." rows="3">Revisar exercícios da lista 04 e fórmulas de Bhaskara antes do simulado.</textarea>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Ativar lembrete</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Receba alertas push no celular</span>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-7 rounded-full bg-secondary p-1 flex items-center transition-colors cursor-pointer justify-end" id="reminderToggle" role="switch" type="button">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></div>
+</button>
+</div>
+<div class="flex flex-col gap-space-xs pt-1" id="reminderOptions">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Antecedência da notificação</span>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="reminder-option h-9 px-3 rounded-lg bg-surface-container-low text-on-surface-variant font-label-md text-label-md text-left flex items-center gap-2 transition-all" type="button">
+<span class="w-3.5 h-3.5 rounded-full bg-outline flex items-center justify-center"></span>
+<span class="truncate">10 min antes</span>
+</button>
+<button class="reminder-option active h-9 px-3 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md text-left flex items-center gap-2 shadow-sm transition-all" type="button">
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center"></span>
+<span class="truncate">30 min antes</span>
+</button>
+<button class="reminder-option h-9 px-3 rounded-lg bg-surface-container-low text-on-surface-variant font-label-md text-label-md text-left flex items-center gap-2 transition-all" type="button">
+<span class="w-3.5 h-3.5 rounded-full bg-outline flex items-center justify-center"></span>
+<span class="truncate">1 hora antes</span>
+</button>
+<button class="reminder-option h-9 px-3 rounded-lg bg-surface-container-low text-on-surface-variant font-label-md text-label-md text-left flex items-center gap-2 transition-all" type="button">
+<span class="w-3.5 h-3.5 rounded-full bg-outline flex items-center justify-center"></span>
+<span class="truncate">1 dia antes</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-space-xs flex flex-col gap-space-sm">
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm shadow-md hover:bg-primary-container active:scale-[0.99] transition-all flex items-center justify-center gap-2" id="submitBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">calendar_add_on</span>
+        Adicionar à agenda
+      </button>
+<button class="w-full h-11 rounded-xl bg-surface-container-low text-primary font-label-lg text-label-lg hover:bg-surface-container transition-all flex items-center justify-center" onclick="history.back()" type="button">
+        Cancelar
+      </button>
+</div>
+</form>
+</div>
+<script>
+  (function() {
+    const typeChips = document.querySelectorAll('.type-chip');
+    typeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        typeChips.forEach(c => {
+          c.classList.remove('active', 'bg-primary', 'text-on-primary', 'shadow-md');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          const title = c.querySelector('.font-label-md');
+          const desc = c.querySelector('.font-body-sm');
+          if (title) title.classList.remove('text-on-primary');
+          if (desc) desc.classList.remove('text-on-primary-container');
+        });
+        chip.classList.add('active', 'bg-primary', 'text-on-primary', 'shadow-md');
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+        const activeTitle = chip.querySelector('.font-label-md');
+        const activeDesc = chip.querySelector('.font-body-sm');
+        if (activeTitle) activeTitle.classList.add('text-on-primary');
+        if (activeDesc) activeDesc.classList.add('text-on-primary-container');
+      });
+    });
+
+    const durationPills = document.querySelectorAll('.duration-pill');
+    durationPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        durationPills.forEach(p => {
+          p.classList.remove('active', 'bg-primary', 'text-on-primary', 'shadow-sm');
+          p.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        pill.classList.add('active', 'bg-primary', 'text-on-primary', 'shadow-sm');
+        pill.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      });
+    });
+
+    const reminderToggle = document.getElementById('reminderToggle');
+    const reminderOptions = document.getElementById('reminderOptions');
+    let isReminderActive = true;
+
+    reminderToggle.addEventListener('click', () => {
+      isReminderActive = !isReminderActive;
+      reminderToggle.setAttribute('aria-checked', isReminderActive.toString());
+      if (isReminderActive) {
+        reminderToggle.classList.remove('bg-surface-container-highest', 'justify-start');
+        reminderToggle.classList.add('bg-secondary', 'justify-end');
+        reminderOptions.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        reminderToggle.classList.remove('bg-secondary', 'justify-end');
+        reminderToggle.classList.add('bg-surface-container-highest', 'justify-start');
+        reminderOptions.classList.add('opacity-40', 'pointer-events-none');
+      }
+    });
+
+    const reminderChoices = document.querySelectorAll('.reminder-option');
+    reminderChoices.forEach(option => {
+      option.addEventListener('click', () => {
+        if (!isReminderActive) return;
+        reminderChoices.forEach(opt => {
+          opt.classList.remove('active', 'bg-secondary', 'text-on-secondary', 'shadow-sm');
+          opt.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          const circle = opt.querySelector('span:first-child');
+          if (circle) circle.className = 'w-3.5 h-3.5 rounded-full bg-outline flex items-center justify-center';
+        });
+        option.classList.add('active', 'bg-secondary', 'text-on-secondary', 'shadow-sm');
+        option.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        const activeCircle = option.querySelector('span:first-child');
+        if (activeCircle) activeCircle.className = 'w-3.5 h-3.5 rounded-full bg-surface-container-lowest flex items-center justify-center';
+      });
+    });
+
+    const toastSuccess = document.getElementById('toastSuccess');
+    const closeToast = document.getElementById('closeToast');
+    const submitBtn = document.getElementById('submitBtn');
+
+    closeToast.addEventListener('click', () => {
+      toastSuccess.style.opacity = '0';
+      toastSuccess.style.transform = 'translateY(-8px)';
+      setTimeout(() => {
+        toastSuccess.style.display = 'none';
+      }, 250);
+    });
+
+    submitBtn.addEventListener('click', () => {
+      toastSuccess.style.display = 'flex';
+      setTimeout(() => {
+        toastSuccess.style.opacity = '1';
+        toastSuccess.style.transform = 'translateY(0)';
+      }, 10);
+      toastSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  })();
+</script></main></body></html>

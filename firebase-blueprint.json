@@ -1,0 +1,776 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public campus profile for a student without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "focusAreas": {
+          "type": "array",
+          "description": "Up to 10 quick study focus areas."
+        },
+        "favoriteSubjects": {
+          "type": "array",
+          "description": "Up to 15 favorite academic subjects."
+        },
+        "academicPoints": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "level", "bio", "avatar", "focusAreas", "favoriteSubjects", "academicPoints", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private student PII and application preferences isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "settings": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "settings", "updatedAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Collaborative study group with schedule, platform, and bounded metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["Matemática", "Biologia", "História", "Português", "Física", "Química", "Outra"],
+          "maxLength": 40
+        },
+        "level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "objective": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "creatorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "memberCount": {
+          "type": "integer"
+        },
+        "maxMembers": {
+          "type": "integer"
+        },
+        "scheduleLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "featureLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "featureIcon": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "isActiveNow": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "nextMeetingTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "nextMeetingDuration": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "memberAvatars": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "subject",
+        "level",
+        "description",
+        "objective",
+        "creatorUid",
+        "creatorName",
+        "memberCount",
+        "maxMembers",
+        "scheduleLabel",
+        "dayOfWeek",
+        "time",
+        "platform",
+        "featureLabel",
+        "featureIcon",
+        "isActiveNow",
+        "isPublic",
+        "tags",
+        "nextMeetingTitle",
+        "nextMeetingDuration",
+        "memberAvatars",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Membership record stored as a subcollection under a study group.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Criador", "Admin", "Membro"],
+          "maxLength": 20
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "joinedAgo": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "groupId", "name", "role", "grade", "avatar", "online", "joinedAgo", "joinedAt"]
+    },
+    "GroupRequest": {
+      "title": "GroupRequest",
+      "description": "Join request submitted by a student for a study group.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requesterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "groupId", "creatorUid", "requesterUid", "name", "grade", "avatar", "message", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Chat message posted inside a study group subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["Criador", "Admin", "Membro"],
+          "maxLength": 20
+        },
+        "senderAvatar": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "groupId", "senderUid", "senderName", "senderRole", "senderAvatar", "time", "text", "createdAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Academic study material shared with the student community and linked to a study group.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "level": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Exercícios", "Resumos", "Apostilas", "Vídeos", "Links", "Provas"],
+          "maxLength": 30
+        },
+        "badgeLabel": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "formatLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "fileType": {
+          "type": "string",
+          "enum": ["PDF", "DOCX", "Vídeo", "Link"],
+          "maxLength": 20
+        },
+        "fileSizeOrDuration": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "downloads": {
+          "type": "integer"
+        },
+        "completions": {
+          "type": "integer"
+        },
+        "groupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "groupName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "thumbnail": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "videoThumbnail": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "externalUrl": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "tags": {
+          "type": "array"
+        },
+        "shareSlug": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "subject",
+        "level",
+        "category",
+        "badgeLabel",
+        "description",
+        "authorUid",
+        "author",
+        "authorAvatar",
+        "date",
+        "formatLabel",
+        "fileType",
+        "fileSizeOrDuration",
+        "pages",
+        "downloads",
+        "completions",
+        "groupId",
+        "groupName",
+        "thumbnail",
+        "tags",
+        "shareSlug",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MaterialInteraction": {
+      "title": "MaterialInteraction",
+      "description": "Per-user bookmark and like state for a study material.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "materialId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isBookmarked": {
+          "type": "boolean"
+        },
+        "isLiked": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "materialId", "isBookmarked", "isLiked", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Personal or group-linked study appointment in the user's agenda.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["group", "exam", "study", "assignment", "other"],
+          "maxLength": 20
+        },
+        "categoryLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "categoryEmoji": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "addedByGroup": {
+          "type": "boolean"
+        },
+        "groupId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "groupName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dateIso": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "dateDisplay": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "fullDateDisplay": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "timeStart": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "timeEnd": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "durationLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "participantCount": {
+          "type": "integer"
+        },
+        "participantAvatars": {
+          "type": "array"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "reminderEnabled": {
+          "type": "boolean"
+        },
+        "reminderAdvance": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "isUrgent": {
+          "type": "boolean"
+        },
+        "linkedMaterialId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "title",
+        "subtitle",
+        "category",
+        "categoryLabel",
+        "categoryEmoji",
+        "addedByGroup",
+        "dateIso",
+        "dateDisplay",
+        "fullDateDisplay",
+        "timeStart",
+        "timeEnd",
+        "durationLabel",
+        "platform",
+        "participantCount",
+        "participantAvatars",
+        "description",
+        "reminderEnabled",
+        "reminderAdvance",
+        "isUrgent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification belonging to a single user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "unread": {
+          "type": "boolean"
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "targetScreen": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "targetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "uid", "title", "body", "time", "unread", "icon", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public campus profile for each authenticated user (PII-free)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII (email) and user settings isolated strictly to the owner."
+    },
+    "/users/{userId}/materialInteractions/{materialId}": {
+      "schema": { "$ref": "#/entities/MaterialInteraction" },
+      "description": "Per-user bookmark and like flags for study materials."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "User's personal and group-synced study appointments."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User's private notification feed."
+    },
+    "/studyGroups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroup" },
+      "description": "Master study group documents."
+    },
+    "/studyGroups/{groupId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/GroupMember" },
+      "description": "Membership subcollection enforcing group access control."
+    },
+    "/studyGroups/{groupId}/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/GroupRequest" },
+      "description": "Pending membership requests for a study group."
+    },
+    "/studyGroups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Group chat messages gated by membership."
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Shared study materials linked to study groups."
+    }
+  }
+}
